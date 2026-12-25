@@ -172,5 +172,116 @@ button:disabled { cursor: not-allowed; opacity: .48; }
   .info-value { font-size: 10px; }
   .result-row { grid-template-columns: 30px minmax(0,1fr); }
   .result-actions { grid-column: 2; }
+  
+/* Minute selection and automatic split estimate */
+
+.auto-label {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.part-options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.part-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.part-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.part-option span {
+  min-height: 43px;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.025);
+  color: #a9b7ce;
+  font-size: 11px;
+  font-weight: 700;
+  transition: .18s ease;
+}
+
+.part-option input:checked + span {
+  color: #071820;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--cyan), #9bdccf);
+  box-shadow: 0 6px 18px rgba(78,225,210,.12);
+}
+
+.part-option input:focus-visible + span {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.part-option input:disabled + span {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+.split-estimate {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid rgba(78,225,210,.22);
+  border-radius: 13px;
+  background: rgba(78,225,210,.065);
+}
+
+.estimate-number {
+  min-width: 76px;
+  color: var(--cyan);
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.split-estimate strong {
+  display: block;
+  color: #d8fff8;
+  font-size: 11px;
+}
+
+.split-estimate p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.clear-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+@media (max-width: 420px) {
+  .part-options {
+    gap: 6px;
+  }
+
+  .part-option span {
+    font-size: 10px;
+    min-height: 40px;
+  }
+
+  .estimate-number {
+    font-size: 20px;
+    min-width: 65px;
+  }
+}
+
   .footer { flex-direction: column; }
 }
